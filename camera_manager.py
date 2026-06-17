@@ -7,3 +7,12 @@ class CameraManager:
         self.capture = cv2.VideoCapture(self.camera_index)
         if not self.capture.isOpened():
             raise RuntimeError(f"No se pudo abrir la cámara {self.camera_index}")
+    
+    def get_frame(self):
+        ret, frame = self.capture.read()
+        return frame
+    
+    def release(self):
+        self.capture.release()
+        
+    
